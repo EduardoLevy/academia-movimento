@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Academia Movimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf1;--sf:#fff;--ink:#0f1e33;--mut:#5a6b80;--line:#d3dae2;--ac:#0a7e8c;--acd:#075f6a;--ac-t:#fff;--red:#c8102e;--amb:#b7791f;--ok:#237a4b;--chip:#dde5ec;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1622;--sf:#172233;--ink:#e8eef5;--mut:#93a4b8;--line:#2a3a50;--ac:#38b6c4;--acd:#5fd0dc;--ac-t:#06222a;--red:#ff6b81;--amb:#e8b04a;--ok:#5fcf8f;--chip:#22324a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1622;--sf:#172233;--ink:#e8eef5;--mut:#93a4b8;--line:#2a3a50;--ac:#38b6c4;--acd:#5fd0dc;--ac-t:#06222a;--red:#ff6b81;--amb:#e8b04a;--ok:#5fcf8f;--chip:#22324a;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0;line-height:1.1;letter-spacing:.01em}
+h2{font-size:1.9rem;font-weight:700}h3{font-size:1.25rem;font-weight:600}
+header{background:#0a2540;color:#fff;border-bottom:3px solid #38b6c4;position:sticky;top:0;z-index:5}
+.hd{max-width:1000px;margin:auto;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font:700 1.6rem "Barlow Condensed",sans-serif;margin-right:auto}
+.logo i{font-style:normal;color:#38b6c4}
+select,input{font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:40px}
+header select{background:#1d2d45;color:#fff;border-color:#34496a}
+nav.roles{display:flex;gap:4px;width:100%}
+nav.roles button{flex:1;font:600 1.1rem "Barlow Condensed",sans-serif;background:transparent;color:#d5deea;border:0;border-bottom:3px solid transparent;padding:8px;cursor:pointer;min-height:44px}
+nav.roles button[aria-selected=true]{color:#fff;border-color:#38b6c4}
+main{max-width:1000px;margin:auto;padding:20px 16px 60px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.btn{background:var(--ac);color:var(--ac-t);border:0;border-radius:6px;padding:8px 16px;font-weight:600;min-height:40px}
+.btn.alt{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{background:var(--chip);color:var(--ink);border:0;border-radius:99px;padding:6px 16px;font-weight:500;min-height:38px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:16px}
+.list{display:grid;gap:10px}
+.row{display:flex;gap:12px;align-items:center;background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px 14px;flex-wrap:wrap}
+.row .t{font:700 1.5rem "Barlow Condensed",sans-serif;min-width:62px}
+.row .m{flex:1;min-width:150px}.row .m small,.mut{color:var(--mut)}
+.bar{height:8px;background:var(--chip);border-radius:4px;overflow:hidden;margin-top:6px;max-width:220px}
+.bar b{display:block;height:100%;background:var(--ac)}
+.bar.full b{background:var(--amb)}
+.tag{font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid currentColor}
+.ok{color:var(--ok)}.warn{color:var(--amb)}.bad{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi .n{font:700 2.6rem "Barlow Condensed",sans-serif;line-height:1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.hbar{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;margin:8px 0;font-size:.95rem}
+.hbar div.b{height:14px;background:var(--chip);border-radius:3px}.hbar div.b i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:320px;margin-top:10px}
+.cal span{aspect-ratio:1;border-radius:4px;background:var(--chip)}.cal span.on{background:var(--ac)}
+.hero{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--ac)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);padding:20px;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(5,12,22,.6)}
+label{display:grid;gap:4px;margin:10px 0;font-weight:500}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <div class="logo">Academia <i>Movimento</i></div>
+  <label style="margin:0;display:block"><span class="mut" style="position:absolute;left:-9999px">Unidade</span>
+  <select id="unit" aria-label="Unidade"></select></label>
+  <nav class="roles" role="tablist" id="roles"></nav>
+</div></header>
+<main id="app"></main>
+<dialog id="dlg"><form method="dialog" id="enroll">
+  <h3>Nova matrícula</h3>
+  <label>Nome completo<input id="en-n" required minlength="3" autocomplete="name"></label>
+  <label>Unidade<select id="en-u"></select></label>
+  <label>Plano<select id="en-p"></select></label>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+    <button type="button" class="btn alt" id="en-x">Cancelar</button>
+    <button class="btn" type="submit">Matricular</button></div>
+</form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const UN=['Centro','Norte','Sul'],DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb'];
+const PL={basico:['Básico',89],plus:['Plus',119],premium:['Premium',159]};
+const ROLES=[['aluno','Aluno'],['prof','Professor'],['gestor','Gestor']];
+const names=['Marina Costa','Rafael Lima','Beatriz Nunes','Tiago Alves','Camila Rocha','João Pedro Dias','Larissa Melo','Diego Farias','Helena Prado','Bruno Teixeira','Sofia Barros','Lucas Moura','Ana Júlia Reis','Pedro Henrique','Isabela Cruz','Gustavo Neri'];
+const lastv=[0,1,2,3,1,5,16,21,0,2,9,18,4,1,25,2],vis=[14,11,9,8,12,6,2,1,15,10,4,2,7,13,1,9];
+const S={unit:'Centro',role:'aluno',tab:'aulas',day:'Seg',me:1,students:[],classes:[],contacted:{},nid:100};
+const plk=Object.keys(PL);
+names.forEach((n,i)=>S.students.push({id:i+1,nome:n,unid:UN[i%3],plano:plk[i%3],last:lastv[i],vis:vis[i],
+  inv:[{m:'Set',st:'pago'},{m:'Out',st:i%5==2||i==6?'atrasada':'pago'},{m:'Nov',st:i%4==0?'pago':'aberta'}]}));
+const CL=[['Musculação orientada','Seg','07:00','Carla',20],['Spinning','Seg','18:30','Rui',14],['Funcional','Ter','06:30','Carla',16],['Yoga','Ter','19:00','Marta',12],['Zumba','Qua','18:00','Marta',25],['Spinning','Qua','07:00','Rui',14],['Funcional','Qui','18:30','Carla',16],['Pilates','Qui','08:00','Marta',10],['Zumba','Sex','19:00','Marta',25],['Musculação orientada','Sex','07:00','Carla',20],['Yoga','Sáb','09:00','Marta',12],['Funcional','Sáb','10:00','Rui',16]];
+let cid=1;UN.forEach((u,ui)=>CL.forEach((c,ci)=>{const pool=S.students.filter(s=>s.unid==u).map(s=>s.id);
+  const k=Math.min(c[4]-(ci%4==1?0:3),pool.length-(ci%3));
+  S.classes.push({id:cid++,mod:c[0],dia:c[1],hora:c[2],prof:c[3],cap:ci%4==1?Math.min(c[4],k):c[4],unid:u,res:pool.slice(0,Math.max(1,k-ci%3)),pres:{}})}));
+// ponteiro de um aluno cheio: aula lotada
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const me=()=>S.students.find(s=>s.id==S.me);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function save(){try{localStorage.setItem('am',JSON.stringify({students:S.students,classes:S.classes,contacted:S.contacted,nid:S.nid}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem('am')||'null');if(d)Object.assign(S,d)}catch(e){}
+function go(p){Object.assign(S,p);render()}
+function render(){
+  $('#unit').innerHTML=UN.map(u=>`<option ${u==S.unit?'selected':''}>${u}</option>`).join('');
+  $('#roles').innerHTML=ROLES.map(r=>`<button role="tab" aria-selected="${S.role==r[0]}" data-r="${r[0]}">${r[1]}</button>`).join('');
+  $$('#roles button').forEach(b=>b.onclick=()=>go({role:b.dataset.r,tab:b.dataset.r=='aluno'?'aulas':'x'}));
+  $('#app').innerHTML=({aluno:vAluno,prof:vProf,gestor:vGestor})[S.role]();
+  bind();
+}
+function dayChips(){return `<div class="sub" role="group" aria-label="Dia da semana">${DAYS.map(d=>`<button class="chip" aria-pressed="${S.day==d}" data-day="${d}">${d}</button>`).join('')}</div>`}
+function vAluno(){
+  const m=me(),pl=PL[m.plano];
+  const tabs=[['aulas','Aulas'],['freq','Minha frequência'],['pag','Mensalidades']];
+  let body='';
+  if(S.tab=='aulas'){
+    const cs=S.classes.filter(c=>c.unid==S.unit&&c.dia==S.day).sort((a,b)=>a.hora.localeCompare(b.hora));
+    body=dayChips()+(cs.length?`<div class="list">${cs.map(c=>{const mine=c.res.includes(m.id),full=c.res.length>=c.cap,p=c.res.length/c.cap*100;
+      return `<div class="row"><div class="t">${c.hora}</div><div class="m"><b>${c.mod}</b><br><small>Prof. ${c.prof} · Unidade ${c.unid}</small>
+      <div class="bar ${full?'full':''}"><b style="width:${p}%"></b></div><small>${c.res.length} de ${c.cap} vagas ocupadas</small></div>
+      ${mine?`<button class="btn alt" data-cancel="${c.id}">Cancelar reserva</button>`:`<button class="btn" data-res="${c.id}" ${full?'disabled':''}>${full?'Turma lotada':'Reservar vaga'}</button>`}</div>`}).join('')}</div>`:`<div class="empty">Sem aulas coletivas neste dia na unidade ${S.unit}. Escolha outro dia.</div>`);
+  }
+  if(S.tab=='freq'){
+    const n=m.vis,cells=Array.from({length:28},(_,i)=>`<span class="${((i*7+m.id*3)%28)<n&&i>=m.last?'on':''}"></span>`).join('');
+    body=`<div class="grid2"><div class="card"><h3>Últimos 30 dias</h3><div class="kpis" style="grid-template-columns:1fr 1fr"><div><div class="n" style="font:700 2.6rem 'Barlow Condensed'">${n}</div>treinos</div><div><div style="font:700 2.6rem 'Barlow Condensed'">${m.last}</div>dias desde o último</div></div>
+    <div class="cal" aria-label="Calendário de presença">${cells}</div><p class="mut">Cada quadrado é um dia; os preenchidos têm presença registrada.</p></div>
+    <div class="card"><h3>Suas reservas</h3>${S.classes.filter(c=>c.res.includes(m.id)).map(c=>`<p style="margin:8px 0"><b>${c.dia} ${c.hora}</b> · ${c.mod} (${c.unid})</p>`).join('')||'<p class="mut">Nenhuma aula reservada. Vá em Aulas para reservar.</p>'}</div></div>`;
+  }
+  if(S.tab=='pag'){
+    body=`<div class="card"><div class="hero"><div><h3>Plano ${pl[0]}</h3><span class="mut">${R(pl[1])} por mês · Unidade ${m.unid}</span></div></div></div><div class="list" style="margin-top:12px">${m.inv.slice().reverse().map((v,i)=>{const idx=m.inv.length-1-i;
+      return `<div class="row"><div class="m"><b>${v.m}/2026</b><br><small>${R(pl[1])}</small></div><span class="tag ${v.st=='pago'?'ok':v.st=='atrasada'?'bad':'warn'}">${v.st=='pago'?'Pago':v.st=='atrasada'?'Em atraso':'Em aberto'}</span>
+      ${v.st!='pago'?`<button class="btn" data-pay="${idx}">Pagar agora</button>`:''}</div>`}).join('')}</div><p class="mut">Demonstração: o pagamento é simulado e nenhum dado de cartão é guardado.</p>`;
+  }
+  return `<div class="hero"><div><h2>Olá, ${m.nome.split(' ')[0]}</h2><span class="mut">Plano ${pl[0]} · Unidade ${m.unid}</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="who" aria-label="Trocar aluno">${S.students.map(s=>`<option value="${s.id}" ${s.id==S.me?'selected':''}>${s.nome}</option>`).join('')}</select><button class="btn alt" id="newen">Nova matrícula</button></div></div>
+  <div class="sub" role="tablist">${tabs.map(t=>`<button class="chip" aria-pressed="${S.tab==t[0]}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>${body}`;
+}
+function vProf(){
+  const cs=S.classes.filter(c=>c.unid==S.unit&&c.dia==S.day).sort((a,b)=>a.hora.localeCompare(b.hora));
+  const sel=S.cls&&cs.find(c=>c.id==S.cls)||cs[0];
+  let body='<div class="empty">Sem turmas neste dia. Escolha outro dia.</div>';
+  if(sel){const al=sel.res.map(id=>S.students.find(s=>s.id==id)).filter(Boolean),np=al.filter(a=>sel.pres[a.id]).length;
+    body=`<div class="card"><div class="hero"><div><h3>${sel.mod} · ${sel.hora}</h3><span class="mut">${al.length} alunos reservados · ${np} presentes</span></div>
+    <button class="btn" data-all="${sel.id}">Marcar todos</button></div><div style="margin-top:8px">${al.map(a=>`<label class="chk" style="margin:0;border-top:1px solid var(--line)"><input type="checkbox" data-pr="${sel.id}:${a.id}" ${sel.pres[a.id]?'checked':''}> ${a.nome}</label>`).join('')||'<p class="mut">Ninguém reservou esta aula ainda.</p>'}</div>
+    <div style="margin-top:12px"><button class="btn" data-fin="${sel.id}">Salvar chamada</button></div></div>`}
+  return `<h2>Chamada digital</h2><p class="mut">Unidade ${S.unit}. Escolha a turma e marque quem está presente.</p>${dayChips()}
+  <div class="sub">${cs.map(c=>`<button class="chip" aria-pressed="${sel&&sel.id==c.id}" data-cls="${c.id}">${c.hora} ${c.mod}</button>`).join('')}</div>${body}`;
+}
+function vGestor(){
+  const ss=S.students.filter(s=>s.unid==S.unit),cs=S.classes.filter(c=>c.unid==S.unit);
+  const tot=cs.reduce((a,c)=>a+c.cap,0),oc=cs.reduce((a,c)=>a+c.res.length,0);
+  const risk=ss.filter(s=>s.last>=14),atr=ss.filter(s=>s.inv.some(v=>v.st=='atrasada'));
+  const rec=ss.reduce((a,s)=>a+s.inv.filter(v=>v.st=='pago').length*PL[s.plano][1],0),pend=ss.reduce((a,s)=>a+s.inv.filter(v=>v.st!='pago').length*PL[s.plano][1],0);
+  const mods={};cs.forEach(c=>mods[c.mod]=(mods[c.mod]||0)+c.res.length);
+  const ms=Object.entries(mods).sort((a,b)=>b[1]-a[1]),mx=ms[0][1];
+  const hrs={};cs.forEach(c=>{const h=c.hora.slice(0,2)+'h';hrs[h]=hrs[h]||[0,0];hrs[h][0]+=c.res.length;hrs[h][1]+=c.cap});
+  const hs=Object.entries(hrs).sort();
+  const avg=Math.round(ss.reduce((a,s)=>a+s.vis,0)/ss.length*10)/10;
+  return `<h2>Painel da gestão</h2><p class="mut">Unidade ${S.unit}. Troque a unidade no topo para comparar.</p>
+  <div class="kpis"><div class="card kpi"><div class="n">${ss.length}</div>alunos ativos</div><div class="card kpi"><div class="n">${Math.round(oc/tot*100)}%</div>ocupação das aulas</div>
+  <div class="card kpi"><div class="n">${avg}</div>treinos por aluno em 30 dias</div><div class="card kpi"><div class="n ${risk.length?'bad':''}">${risk.length}</div>alunos em risco de abandono</div></div>
+  <div class="grid2"><div class="card"><h3>Modalidades mais procuradas</h3>${ms.map(([k,v])=>`<div class="hbar"><span>${k.replace(' orientada','')}</span><div class="b"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('')}</div>
+  <div class="card"><h3>Ocupação por horário</h3>${hs.map(([k,v])=>`<div class="hbar"><span>${k}</span><div class="b"><i style="width:${v[0]/v[1]*100}%"></i></div><b>${Math.round(v[0]/v[1]*100)}%</b></div>`).join('')}</div></div>
+  <div class="card" style="margin-top:14px"><h3>Alunos sumidos (14 dias ou mais sem treinar)</h3><div class="list" style="margin-top:10px">${risk.map(s=>`<div class="row"><div class="m"><b>${s.nome}</b><br><small>Plano ${PL[s.plano][0]} · ${s.last} dias sem presença</small></div>
+  ${S.contacted[s.id]?'<span class="tag ok">Contato feito</span>':`<button class="btn" data-ct="${s.id}">Registrar contato</button>`}</div>`).join('')||'<div class="empty">Nenhum aluno em risco nesta unidade.</div>'}</div></div>
+  <div class="card" style="margin-top:14px"><h3>Pagamentos</h3><div class="kpis"><div><div class="n ok" style="font:700 2rem 'Barlow Condensed'">${R(rec)}</div>recebido no trimestre</div><div><div style="font:700 2rem 'Barlow Condensed'" class="warn">${R(pend)}</div>em aberto ou atraso</div><div><div style="font:700 2rem 'Barlow Condensed'" class="bad">${atr.length}</div>alunos com mensalidade atrasada</div></div></div>`;
+}
+function bind(){
+  $$('[data-day]').forEach(b=>b.onclick=()=>go({day:b.dataset.day,cls:null}));
+  $$('[data-tab]').forEach(b=>b.onclick=()=>go({tab:b.dataset.tab}));
+  $$('[data-res]').forEach(b=>b.onclick=()=>{const c=S.classes.find(c=>c.id==b.dataset.res);if(c.res.length>=c.cap)return toast('Turma lotada');c.res.push(S.me);save();toast('Vaga reservada: '+c.mod+' '+c.hora);render()});
+  $$('[data-cancel]').forEach(b=>b.onclick=()=>{const c=S.classes.find(c=>c.id==b.dataset.cancel);c.res=c.res.filter(i=>i!=S.me);save();toast('Reserva cancelada');render()});
+  $$('[data-pay]').forEach(b=>b.onclick=()=>{me().inv[b.dataset.pay].st='pago';save();toast('Pagamento confirmado');render()});
+  $$('[data-cls]').forEach(b=>b.onclick=()=>go({cls:+b.dataset.cls}));
+  $$('[data-pr]').forEach(b=>b.onchange=()=>{const[c,a]=b.dataset.pr.split(':');S.classes.find(x=>x.id==c).pres[a]=b.checked;render()});
+  $$('[data-all]').forEach(b=>b.onclick=()=>{const c=S.classes.find(x=>x.id==b.dataset.all);c.res.forEach(i=>c.pres[i]=true);render()});
+  $$('[data-fin]').forEach(b=>b.onclick=()=>{const c=S.classes.find(x=>x.id==b.dataset.fin);let n=0;c.res.forEach(i=>{if(c.pres[i]){const s=S.students.find(x=>x.id==i);s.last=0;s.vis++;n++}});c.pres={};save();toast('Chamada salva: '+n+' presenças');render()});
+  $$('[data-ct]').forEach(b=>b.onclick=()=>{S.contacted[b.dataset.ct]=1;save();toast('Contato registrado');render()});
+  const w=$('#who');if(w)w.onchange=()=>go({me:+w.value,unit:S.students.find(s=>s.id==w.value).unid});
+  const n=$('#newen');if(n)n.onclick=()=>{$('#en-n').value='';$('#dlg').showModal()};
+}
+$('#unit').onchange=e=>go({unit:e.target.value,cls:null});
+$('#en-u').innerHTML=UN.map(u=>`<option>${u}</option>`).join('');
+$('#en-p').innerHTML=plk.map(k=>`<option value="${k}">${PL[k][0]} (${R(PL[k][1])} por mês)</option>`).join('');
+$('#en-x').onclick=()=>$('#dlg').close();
+$('#enroll').onsubmit=e=>{const id=S.nid++;S.students.push({id,nome:$('#en-n').value.trim(),unid:$('#en-u').value,plano:$('#en-p').value,last:0,vis:0,inv:[{m:'Nov',st:'aberta'}]});
+  save();go({me:id,unit:$('#en-u').value,tab:'pag',role:'aluno'});toast('Matrícula concluída. Pague a primeira mensalidade.')};
+render();
+</script>
+</body>
+</html>
